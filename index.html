@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eaf6fb" />
+  <!-- GitHub Pages proje sitesi: site /repo-adi/ altındayken images/ yolları kök domaine gitmesin diye -->
+  <script>
+    (function () {
+      var host = location.hostname;
+      if (!host.endsWith("github.io")) return;
+      var m = location.pathname.match(/^\/([^/]+)(?:\/|$)/);
+      if (!m || !m[1]) return;
+      var b = document.createElement("base");
+      b.href = "/" + m[1] + "/";
+      var t = document.querySelector("title");
+      if (t) document.head.insertBefore(b, t);
+      else document.head.appendChild(b);
+    })();
+  </script>
+  <title>Senin İçin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-50: #eaf6fb;
+      --sky-100: #d4eef8;
+      --sky-200: #a8dff0;
+      --sky-300: #7bc9e4;
+      --sky-400: #4faed0;
+      --blush: #f5d0e0;
+      --blush-ink: #b85d86;
+      --lavender: #e4daf8;
+      --lavender-mid: #c4b5e8;
+      --gold: #e8c97a;
+      --gold-soft: #f5e6c8;
+      --mint: #d2efe6;
+      --cream: #fdfaf7;
+      --ink: #1c2433;
+      --ink-muted: #5a6578;
+      --shadow: 0 24px 60px rgba(28, 36, 51, 0.1);
+      --shadow-lg: 0 32px 80px rgba(28, 36, 51, 0.14);
+      --radius: 20px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Outfit", system-ui, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* Yumuşak arka plan “aurora” */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse 100% 60% at 10% -10%, rgba(168, 223, 240, 0.55), transparent 55%),
+        radial-gradient(ellipse 80% 50% at 100% 20%, rgba(228, 218, 248, 0.45), transparent 50%),
+        radial-gradient(ellipse 70% 45% at 50% 100%, rgba(210, 239, 230, 0.5), transparent 55%),
+        linear-gradient(180deg, var(--cream) 0%, var(--sky-50) 100%);
+      animation: aurora 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes aurora {
+      0% {
+        filter: hue-rotate(0deg) saturate(1);
+      }
+      100% {
+        filter: hue-rotate(12deg) saturate(1.08);
+      }
+    }
+
+    .noise {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      opacity: 0.028;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Yüzen kalpler — saf CSS */
+    .hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hearts span {
+      position: absolute;
+      bottom: -10%;
+      font-size: clamp(0.7rem, 1.8vw, 1rem);
+      opacity: 0;
+      animation: float-heart 12s ease-in-out infinite;
+      color: rgba(255, 255, 255, 0.55);
+      text-shadow: 0 0 12px rgba(168, 223, 240, 0.8);
+    }
+
+    .hearts span:nth-child(1) {
+      left: 8%;
+      animation-delay: 0s;
+    }
+    .hearts span:nth-child(2) {
+      left: 22%;
+      animation-delay: 2.2s;
+      font-size: 0.85em;
+    }
+    .hearts span:nth-child(3) {
+      left: 42%;
+      animation-delay: 4s;
+    }
+    .hearts span:nth-child(4) {
+      left: 62%;
+      animation-delay: 1.4s;
+    }
+    .hearts span:nth-child(5) {
+      left: 78%;
+      animation-delay: 3.6s;
+    }
+    .hearts span:nth-child(6) {
+      left: 92%;
+      animation-delay: 5.5s;
+      font-size: 0.75em;
+    }
+
+    @keyframes float-heart {
+      0% {
+        transform: translateY(0) scale(0.6) rotate(-8deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      88% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.1) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    header.hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: max(2rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) 4.5rem
+        max(1.25rem, env(safe-area-inset-left));
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .hero__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+      will-change: transform;
+      transition: transform 0.6s ease-out;
+    }
+
+    .hero__veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        165deg,
+        rgba(234, 246, 251, 0.88) 0%,
+        rgba(253, 250, 247, 0.45) 42%,
+        rgba(28, 36, 51, 0.42) 100%
+      );
+    }
+
+    .hero__content {
+      max-width: 640px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(36px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      margin-bottom: 1.35rem;
+      box-shadow: 0 4px 24px rgba(79, 174, 208, 0.12);
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 7vw, 3.85rem);
+      line-height: 1.05;
+      margin: 0 0 1rem;
+      color: var(--ink);
+      text-shadow: 0 2px 28px rgba(255, 255, 255, 0.65);
+    }
+
+    .hero__lead {
+      font-size: 1.08rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      margin: 0 auto 2rem;
+      max-width: 32ch;
+    }
+
+    .hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.9rem 1.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, var(--gold-soft) 45%, var(--blush) 100%);
+      box-shadow: var(--shadow), 0 0 0 1px rgba(79, 174, 208, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hero__cta:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(232, 201, 122, 0.35);
+    }
+
+    .hero__cta:active {
+      transform: translateY(-1px);
+    }
+
+    .hero__cta,
+    .lightbox__close {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 72px;
+      margin-top: -1px;
+      color: var(--cream);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 max(1.25rem, env(safe-area-inset-left)) calc(5rem + env(safe-area-inset-bottom))
+        max(1.25rem, env(safe-area-inset-right));
+      position: relative;
+    }
+
+    /* Prensesime mektubu — başlık + eski alt yazının yerine */
+    .princess-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .love-letter {
+      position: relative;
+      max-width: 42rem;
+      margin: 0 auto 2.25rem;
+      padding: clamp(1.35rem, 4vw, 2.15rem) clamp(1.15rem, 3.5vw, 2.25rem);
+      border-radius: calc(var(--radius) + 4px);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(234, 246, 251, 0.75) 55%, rgba(245, 224, 232, 0.45) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      overflow: hidden;
+    }
+
+    .love-letter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sky-300), var(--lavender-mid), var(--blush), var(--gold));
+      opacity: 0.9;
+    }
+
+    .love-letter__ornament {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--blush-ink);
+      opacity: 0.55;
+      margin: 0 0 0.75rem;
+      letter-spacing: 0.35em;
+    }
+
+    .love-letter__salutation {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 5.5vw, 2.45rem);
+      font-weight: 600;
+      font-style: italic;
+      margin: 0 0 1.1rem;
+      color: var(--ink);
+      line-height: 1.15;
+      background: linear-gradient(120deg, var(--ink) 0%, var(--blush-ink) 45%, var(--sky-400) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @supports not (background-clip: text) {
+      .love-letter__salutation {
+        color: var(--ink);
+        -webkit-text-fill-color: unset;
+        background: none;
+      }
+    }
+
+    .love-letter__body p {
+      margin: 0 0 1rem;
+      font-size: clamp(0.98rem, 2.8vw, 1.08rem);
+      line-height: 1.75;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .love-letter__body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .love-letter__divider {
+      height: 1px;
+      margin: 1.15rem 0 1.05rem;
+      border: 0;
+      background: linear-gradient(90deg, transparent, rgba(79, 174, 208, 0.35), transparent);
+    }
+
+    .love-letter__signoff {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 3vw, 1.2rem);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.88;
+      text-align: right;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 600;
+      margin: 0 0 0.45rem;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 0 0 2.25rem;
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 50ch;
+    }
+
+    .moods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 3.5rem;
+      perspective: 900px;
+    }
+
+    .mood {
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      min-height: 168px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .mood:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mood::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+      background: radial-gradient(circle at 20% 0%, #fff, transparent 55%);
+      pointer-events: none;
+    }
+
+    .mood h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0 0 0.45rem;
+      position: relative;
+    }
+
+    .mood p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      position: relative;
+    }
+
+    .mood--romantic {
+      background: linear-gradient(150deg, var(--blush) 0%, var(--lavender) 100%);
+    }
+
+    .mood--fun {
+      background: linear-gradient(150deg, var(--gold-soft) 0%, var(--sky-100) 100%);
+    }
+
+    .mood--calm {
+      background: linear-gradient(150deg, var(--mint) 0%, #fff 100%);
+    }
+
+    .mood--deep {
+      background: linear-gradient(150deg, #e8edf8 0%, var(--sky-200) 100%);
+    }
+
+    .mood--deep p {
+      color: var(--ink);
+      opacity: 0.88;
+    }
+
+    .quote-strip {
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      margin-bottom: 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .quote-strip::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(120deg, var(--sky-300), var(--lavender-mid), var(--gold), var(--blush));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.65;
+    }
+
+    .quote-strip p {
+      margin: 0;
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Galeri: sütunlar — kırpma yok, tam fotoğraf */
+    .gallery {
+      column-count: 1;
+      column-gap: 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .gallery {
+        column-count: 2;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .gallery {
+        column-count: 3;
+      }
+    }
+
+    figure.card {
+      margin: 0 0 1.35rem;
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: block;
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    figure.card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    figure.card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card__media {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem;
+      min-height: 220px;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.95) 0%, transparent 65%),
+        linear-gradient(160deg, var(--sky-50) 0%, var(--cream) 40%, var(--lavender) 160%);
+      cursor: zoom-in;
+    }
+
+    .card__media::after {
+      content: "Büyütmek için tıkla";
+      position: absolute;
+      bottom: 0.65rem;
+      right: 0.65rem;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 0.28rem 0.55rem;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      figure.card:hover .card__media::after {
+        opacity: 0.92;
+      }
+    }
+
+    .card__media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: min(62vh, 520px);
+      object-fit: contain;
+      object-position: center;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(28, 36, 51, 0.08);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    figure.card:hover .card__media img {
+      transform: scale(1.015);
+    }
+
+    figcaption {
+      padding: 1rem 1.15rem 1.25rem;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      font-weight: 400;
+      color: var(--ink-muted);
+      background: linear-gradient(180deg, #fff 0%, var(--sky-50) 100%);
+      border-top: 1px solid rgba(79, 174, 208, 0.12);
+    }
+
+    figcaption .cap-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--sky-400);
+      margin-bottom: 0.4rem;
+    }
+
+    footer.closing {
+      margin-top: 3.5rem;
+      text-align: center;
+      padding: 2.75rem 1.5rem;
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--lavender-mid) 0%, var(--sky-200) 48%, var(--blush) 100%);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+    }
+
+    footer.closing::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 0%, rgba(255, 255, 255, 0.45), transparent 50%);
+      pointer-events: none;
+    }
+
+    footer.closing h2,
+    footer.closing p {
+      position: relative;
+      z-index: 1;
+    }
+
+    footer.closing h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      font-weight: 600;
+      margin: 0 0 0.65rem;
+    }
+
+    footer.closing p {
+      margin: 0;
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 42ch;
+      margin-inline: auto;
+      line-height: 1.6;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+      background: rgba(18, 24, 36, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox__inner {
+      max-width: min(96vw, 1100px);
+      max-height: 92vh;
+      position: relative;
+      animation: lb-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes lb-in {
+      from {
+        opacity: 0;
+        transform: scale(0.94) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .lightbox__inner img {
+      display: block;
+      max-width: 100%;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox__close {
+      position: absolute;
+      top: -2.75rem;
+      right: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .lightbox__close:hover {
+      transform: scale(1.06);
+      background: #fff;
+    }
+
+    @media (max-width: 640px) {
+      .lightbox__close {
+        top: max(0.5rem, env(safe-area-inset-top));
+        right: max(0.5rem, env(safe-area-inset-right));
+        position: fixed;
+        width: 2.85rem;
+        height: 2.85rem;
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .moods {
+        grid-template-columns: 1fr;
+        gap: 0.95rem;
+      }
+
+      .mood {
+        min-height: 0;
+      }
+
+      .gallery {
+        column-gap: 0.85rem;
+      }
+
+      figure.card {
+        margin-bottom: 0.95rem;
+      }
+
+      .card__media {
+        min-height: 180px;
+        padding: 0.65rem;
+      }
+
+      .card__media img {
+        max-height: min(58vh, 440px);
+      }
+    }
+
+    .lightbox__hint {
+      margin-top: 0.75rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .sparkle {
+      display: inline-block;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(4px);
+        opacity: 0.65;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="hero" id="hero">
+    <div class="hearts" aria-hidden="true">
+      <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span>
+    </div>
+    <div class="hero__bg">
+      <img id="hero-img" src="photo-01.png" alt="" width="1600" height="1067" fetchpriority="high" />
+    </div>
+    <div class="hero__veil"></div>
+    <div class="hero__content">
+      <p class="eyebrow">Sana küçük bir evren</p>
+      <h1>Bu sayfa sadece senin için açıldı</h1>
+      <p class="hero__lead">
+        Fotoğraflar kırpılmadan duruyor; altındaki sözler de “o an”a değil, sana — hep sana yazıldı.
+      </p>
+      <button class="hero__cta" type="button" data-scroll="#anlar">
+        Anlara dal
+        <span class="sparkle" aria-hidden="true">↓</span>
+      </button>
+    </div>
+  </header>
+
+  <svg class="wave-divider" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M0,32 C240,72 480,0 720,28 C960,56 1200,8 1440,40 L1440,72 L0,72 Z"
+    />
+  </svg>
+
+  <main>
+    <section class="princess-section" aria-labelledby="prenses-selam">
+      <div class="love-letter">
+        <p class="love-letter__ornament" aria-hidden="true">✦ ✦ ✦</p>
+        <h2 id="prenses-selam" class="love-letter__salutation">Prensesime,</h2>
+        <div class="love-letter__body">
+          <p>
+            Bu satırları yazarken aklımda sen varsın — gülüşün, sesin, yanımda olduğunda içimin nasıl
+            dağılmadığı, tam tersine nasıl toplandığı. Bazen kelimeler yetişemiyor; yetişse de en güzel cümle yine
+            sensin.
+          </p>
+          <p>
+            Bu sayfayı kurmak istedim çünkü seni sadece hissettirmek yetmiyor bazen: gözünün önünde, parmağınla
+            kaydırırken de kıymetli olduğunu hatırlatmak istiyorum. Kareler anı taşır ama asıl hikâye sensin;
+            sabrın, cesaretin, içtenliğin, o içten kahkahaların.
+          </p>
+          <p>
+            Dünya gürültülü olabiliyor; sen yine de yumuşak kal. Prensesim, ben senin yanında sessizliği bile
+            seviyorum — çünkü o sessizlikte bile senin varlığın en yüksek ses.
+          </p>
+        </div>
+        <hr class="love-letter__divider" />
+        <p class="love-letter__signoff">Sonsuz değil belki; ama içten. Ben.</p>
+      </div>
+      <div class="moods" id="moods">
+        <article class="mood mood--romantic" data-tilt>
+          <h3>Romantik</h3>
+          <p>Yanındayken kelimeler yetişemiyor bazen; yetişse de en güzeli yine sensin.</p>
+        </article>
+        <article class="mood mood--fun" data-tilt>
+          <h3>Eğlenceli</h3>
+          <p>Seninle gülünce gün, kendiliğinden biraz daha hafifleniyor.</p>
+        </article>
+        <article class="mood mood--calm" data-tilt>
+          <h3>Sakin</h3>
+          <p>Kalabalıkta bile içim sessizleşiyor; çünkü “tamam” dediğim yer çoğu zaman yanında.</p>
+        </article>
+        <article class="mood mood--deep" data-tilt>
+          <h3>Derin</h3>
+          <p>Bazı şeyler tabela gibi yazılmaz; kalpte kök salar. Benimkisi de öyle: seninle büyüyor.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote-strip">
+      <p>
+        “Seni sevmek bir hedef değil; yürürken fark ettiğim güneşin açısı gibi bir şey — sürekli değişiyor ama hep
+        ılık.”
+      </p>
+    </div>
+
+    <section id="anlar" aria-label="Birlikte kaldığımız kareler">
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <footer class="closing">
+      <h2>Son söz değil</h2>
+      <p>
+        Bu site bitince kapanmıyor; çünkü hikâye devam ediyor. Bir sonraki kareyi yine birlikte çekelim — ben
+        deklanşöre, sen gülüşe bas.
+      </p>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf büyütülmüş görünüm">
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Kapat">×</button>
+      <img id="lightbox-img" src="" alt="Büyütülmüş fotoğraf" />
+      <p class="lightbox__hint">Kapat: Esc veya koyu alana tıkla</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      /* Evrensel notlar: belirli yer/nesne yok — her kareyle çelişmez */
+      const labels = ["Sana", "İçimden", "Not", "Şöyle dedim", "Durup düşündüm", "Kısacık"];
+
+      /* Masaüstünde file:// → images/ klasörü | GitHub’da köke yüklediysen → boş */
+      const PHOTO_BASE = location.protocol === "file:" ? "images/" : "";
+      const heroImgEl0 = document.getElementById("hero-img");
+      if (heroImgEl0) heroImgEl0.src = PHOTO_BASE + "photo-01.png";
+
+      const lines = [
+        "Yanındayken her şey biraz daha kolay geliyor bana.",
+        "Bu karede de, öteki karede de: en güzel detay sensin.",
+        "Gülüşünü düşününce içim ısınıyor; sebebi basit.",
+        "Seninle geçen zaman ‘hızlı mı yavaş mı’ diye sormuyorum; sadece güzel.",
+        "Bazen tek bir bakış, bin cümleden fazlası.",
+        "Kalabalıkta bile seni seçiyorum — her seferinde.",
+        "Seninle sessizlik bile dolu; anlamlı bir doluluk.",
+        "Hayatın gürültüsü kesiliyor; sen yakınken.",
+        "Yan yana durduğumuz her an, küçük bir ‘iyi ki’.",
+        "Sen: hem sakinlik hem heyecan; ikisini birden taşıyorsun.",
+        "Birlikteyken dünya daha nazik, daha anlaşılır.",
+        "Gözlerin konuşunca kelimeler geri çekiliyor utanıp.",
+        "Seninle her şey biraz daha yumuşak, biraz daha cesur.",
+        "Bu anı kameraya değil, kalbe kaydettim.",
+        "Yakınımda olduğunda her şey netleşiyor — içim de, dışım da.",
+        "Seninle paylaşılan sıradan bir gün bile bana hediye gibi.",
+        "Bazen hiç konuşmadan anlaşmak… en derin müzik bu.",
+        "Sen benim en sakin heyecanımsın.",
+        "Birlikteyken küçük şeyler bile büyüyor; mutluluk da.",
+        "Seninle yürümek: iki kalbin aynı ritmi bulması gibi.",
+        "Dünya dönüyor; benim favori dönüşüm sensin.",
+        "Sen: hem ev dediğim yer, hem yolculuk.",
+        "Seninle her kare, ‘buradaydık’ demenin en güzel yolu.",
+        "Gülüşünü stoklarım; zor güne saklarım.",
+        "Seninle hayat, cümleleri düzgün yazılmış bir şiir gibi.",
+        "En güzel manzara: seninle aynı yöne bakmak.",
+        "Seninle her ‘sonra’ aslında ‘devam’ demek.",
+        "Birlikte gülmek: en ucuz terapi, en pahalı his.",
+        "Sen: hayatıma çizilen en güzel renk.",
+        "Yanımda olduğun sürece yol uzun da olsa hafif.",
+        "Seninle her an, ‘iyi ki’ ile başlıyor.",
+        "Bazen sadece yanında oturmak; tüm cevaplar.",
+        "Seninle konuşmak nefes almak gibi geliyor bana.",
+        "En güzel melodi: senin kahkahan.",
+        "Seninle hayat, hem plan hem sürpriz — ikisini de seviyorum.",
+        "Gözlerin: iki küçük okyanus; ben yüzmeye razıyım.",
+        "Sen: en doğru seçim; en güzel alışkanlık.",
+        "Birlikteyken zamanın en güzel hali: şimdi.",
+        "Seninle her gün, küçük bir kutlama gibi.",
+        "Seninle her şey biraz daha mümkün.",
+        "En güzel hediye: senin vaktin, senin enerjin.",
+        "Seninle hayat, renkli ama göz yormayan.",
+        "Birlikteyken mesafe ölçü değil; nefes gibi hissediliyor.",
+        "Sen: hem dinginlik hem merak; ikisi birden.",
+        "Seninle her kare, kalbime küçük bir mühür.",
+        "En güzel cümle: yarın yine sen.",
+        "Seninle hayat, biraz daha şiir, biraz daha kahkaha.",
+        "Birlikteyken dünya daha yumuşak bir yer.",
+        "Seninle paylaşılan her an, küçük bir yemin gibi.",
+        "Sen: en güzel tekrar; en güzel devam.",
+        "Seninle her gün, küçük bir yıl dönümü gibi hissediyorum.",
+        "Yanımda olduğunda dünya birden netleşiyor.",
+        "Seninle sessizlik bile güven gibi.",
+        "Birlikte gülerken zamanın hızlanması… bana göre sihir.",
+        "Sen: içimi titreten en nazik şey.",
+        "Seninle yürüdüğüm her adım, hikâyenin devamı.",
+        "En güzel rota: senin yanındaki şerit.",
+        "Seninle hayat, ciddiyeti bırakıp dans etmeyi öğretti.",
+        "Seninle her poz, ‘buradayız’ demenin en şık hali.",
+        "Bazen tek kelime yeter: sen.",
+        "Seninle kahkaha: kısa süreli deprem; mutluluk şiddeti yüksek.",
+        "Sen: favori güvenim, favori heyecanım.",
+        "Seninle hayat, göz yormayan bir parlaklık.",
+        "Birlikteyken küçük anlar bile büyük hikâyeye dönüşüyor.",
+        "Seninle her şey biraz daha gerçek, biraz daha güzel.",
+        "En güzel filtre: senin gözlerinin içine bakmak.",
+        "Seninle her yer adres değil; his.",
+        "Sen: hem dinginlik hem merak uyandıran tek kişi.",
+        "Seninle gece bitse de his sabaha taşınıyor.",
+        "Birlikte olduğumuz her yer, hafızamda yıldızlı.",
+        "Seninle hayat, hem yavaş hem coşkulu — ikisini de seviyorum.",
+        "Sen: en güzel ‘buradayım’ cümlesi.",
+        "Seninle her an, küçük bir mücevher gibi duruyor.",
+        "Yanındayken içim ‘tamam’ diyor; başka bir şey demiyor.",
+        "Seninle paylaşılan her bakış, küçük bir sözleşme gibi.",
+        "Sen: hem sıcaklık hem tazelik.",
+        "Seninle her gün, yeniden başlamak gibi.",
+        "Birlikteyken dünya daha anlaşılır, daha yumuşak.",
+        "Seninle her kare, güvenle çekilmiş bir nefes.",
+        "Sen: en güzel alışkanlık; en güzel istisna.",
+        "Seninle hayat, hem ciddi hem oyun — dengesi güzel.",
+        "En güzel hava durumu: yanımda sensin.",
+        "Seninle her şey, biraz daha ‘biz’ oluyor.",
+        "Sen: içimi dinlendiren en güzel gürültü.",
+        "Seninle her an, küçük bir yemin gibi duruyor.",
+        "Birlikteyken zaman bazen uçuyor, bazen duruyor; ikisi de güzel.",
+        "Seninle yürümek: iki kalbin aynı şarkıyı bilmesi gibi.",
+        "Sen: hem sığınak hem macera.",
+        "Seninle her gün, küçük bir kutlama.",
+        "Yanındayken kelimeler yetişemiyor; yetişse de yetmez.",
+        "Seninle paylaşılan sessizlik, en güzel sohbetlerden biri.",
+        "Sen: en güzel ‘devam et’ işareti.",
+        "Seninle hayat, hem yumuşak hem net.",
+        "Birlikte gülmek: en kısa yoldan en büyük evrene çıkmak.",
+        "Seninle her kare, ‘buradaydık’ demenin en içten hali.",
+        "Sen: hem merhem hem heyecan.",
+        "Seninle her an, küçük bir armağan gibi.",
+        "Yanımda olduğunda her şey biraz daha yerine oturuyor.",
+        "Seninle hayat, hem dingin hem coşkulu — ikisini de taşıyorsun.",
+        "Sen: en güzel ‘iyi ki’ cümlemin öznesi.",
+        "Seninle her şey, biraz daha mümkün, biraz daha güzel.",
+        "Birlikteyken dünya daha nazik; ben de öyle hissediyorum.",
+        "Seninle her poz, hafızama işlenen bir melodi.",
+        "Sen: hem sıcak çay hem yaz yağmuru gibi.",
+        "Seninle her gün, yeniden keşfetmek gibi.",
+        "Yanındayken içim huzurla doluyor; başka bir şey istemiyor.",
+        "Seninle paylaşılan her an, küçük bir ‘söz’ gibi.",
+        "Sen: en güzel ‘buradayım’ hissi.",
+        "Seninle hayat, hem plan hem sürpriz — ikisini de seviyorum.",
+        "Birlikteyken zamanın en güzel hali: şu an.",
+        "Seninle her kare, kalbime küçük bir not düşmek gibi.",
+        "Sen: hem dinginlik hem coşku; ikisini birden taşıyorsun.",
+        "Seninle her an, küçük bir yıl dönümü gibi.",
+        "Yanımda olduğunda dünya daha anlaşılır.",
+        "Seninle sessizlik bile güven gibi kokuyor.",
+        "Sen: en güzel ‘devam’ cümlesi.",
+        "Seninle hayat, hem yumuşak hem net — ikisini de seviyorum.",
+        "Birlikte gülerken içim açılıyor; sebebi sensin.",
+        "Seninle her poz, ‘buradayız’ demenin en şık hali.",
+        "Sen: hem sıcaklık hem tazelik; ikisini birden.",
+        "Seninle her gün, küçük bir kutlama gibi hissediyorum.",
+        "Yanındayken her şey biraz daha kolay, biraz daha güzel.",
+        "Seninle paylaşılan her bakış, küçük bir söz gibi.",
+        "Sen: en güzel ‘iyi ki’ cümlesi.",
+        "Seninle hayat, hem dingin hem coşkulu — dengesi güzel.",
+        "Birlikteyken dünya daha yumuşak bir yer oluyor.",
+        "Seninle her kare, hafızama işlenen bir nefes gibi.",
+        "Sen: hem merhem hem heyecan; ikisini birden.",
+        "Seninle her an, küçük bir mücevher gibi duruyor.",
+        "Yanımda olduğunda içim ‘tamam’ diyor.",
+        "Seninle paylaşılan her an, küçük bir yemin gibi.",
+        "Sen: en güzel tekrar; en güzel devam.",
+        "Seninle her gün, yeniden başlamak gibi hissediyorum.",
+        "Birlikteyken zaman bazen uçuyor, bazen duruyor; ikisi de güzel.",
+        "Seninle yürümek: iki kalbin aynı ritmi bulması gibi.",
+        "Sen: hem sığınak hem macera; ikisini birden.",
+        "Seninle her poz, ‘buradaydık’ demenin en içten hali.",
+        "Yanındayken kelimeler yetişemiyor; yetişse de yetmez.",
+        "Seninle paylaşılan sessizlik, en güzel sohbetlerden biri.",
+        "Sen: en güzel ‘devam et’ işareti.",
+        "Seninle hayat, hem yumuşak hem net — ikisini de seviyorum.",
+        "Birlikte gülmek: en kısa yoldan en büyük evrene çıkmak.",
+        "Seninle her kare, ‘buradaydık’ demenin en şık hali.",
+        "Sen: hem dinginlik hem merak; ikisini birden taşıyorsun.",
+        "Seninle her an, küçük bir armağan gibi.",
+        "Yanımda olduğunda her şey biraz daha yerine oturuyor.",
+        "Seninle hayat, hem dingin hem coşkulu — ikisini de taşıyorsun.",
+        "Sen: en güzel ‘iyi ki’ cümlemin öznesi.",
+        "Seninle her şey, biraz daha mümkün, biraz daha güzel.",
+        "Birlikteyken dünya daha nazik; ben de öyle hissediyorum.",
+        "Seninle her poz, hafızama işlenen bir melodi.",
+        "Sen: hem sıcak çay hem yaz yağmuru gibi.",
+        "Seninle her gün, yeniden keşfetmek gibi.",
+        "Yanındayken içim huzurla doluyor; başka bir şey istemiyor.",
+        "Seninle paylaşılan her an, küçük bir ‘söz’ gibi.",
+        "Sen: en güzel ‘buradayım’ hissi.",
+      ];
+
+      const gallery = document.getElementById("gallery");
+      const total = 76;
+
+      /* Foto indeksine göre metin seç: sırayla değil, dağılmış indeksle tekrar azalsın */
+      function lineForIndex(i) {
+        const stride = 17;
+        const idx = (i * stride) % lines.length;
+        return lines[idx];
+      }
+
+      function labelForIndex(i) {
+        return labels[i % labels.length];
+      }
+
+      for (let i = 1; i <= total; i++) {
+        const n = String(i).padStart(2, "0");
+        const label = labelForIndex(i - 1);
+        const text = lineForIndex(i - 1);
+        const delay = Math.min((i - 1) * 0.035, 0.9);
+
+        const fig = document.createElement("figure");
+        fig.className = "card";
+        fig.style.setProperty("--reveal-delay", delay + "s");
+        const photoSrc = PHOTO_BASE + "photo-" + n + ".png";
+        fig.innerHTML = `
+          <div class="card__media" data-full="${photoSrc}" tabindex="0" role="button" aria-label="Fotoğrafı büyüt">
+            <img src="${photoSrc}" alt="Birlikte bir an" loading="lazy" decoding="async" width="1200" height="1600" />
+          </div>
+          <figcaption><span class="cap-label">${label}</span>${text}</figcaption>
+        `;
+        gallery.appendChild(fig);
+      }
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("is-visible");
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" }
+      );
+
+      document.querySelectorAll("figure.card").forEach((el) => obs.observe(el));
+
+      document.querySelector("[data-scroll]")?.addEventListener("click", (ev) => {
+        const sel = ev.currentTarget.getAttribute("data-scroll");
+        document.querySelector(sel)?.scrollIntoView({ behavior: "smooth" });
+      });
+
+      /* Lightbox */
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      const lbClose = document.getElementById("lightbox-close");
+
+      function openLightbox(src) {
+        lbImg.src = src;
+        lb.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.classList.remove("is-open");
+        lbImg.src = "";
+        document.body.style.overflow = "";
+      }
+
+      gallery.addEventListener("click", (e) => {
+        const media = e.target.closest(".card__media");
+        if (!media) return;
+        openLightbox(media.getAttribute("data-full"));
+      });
+
+      gallery.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const media = e.target.closest?.(".card__media");
+        if (!media) return;
+        e.preventDefault();
+        openLightbox(media.getAttribute("data-full"));
+      });
+
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb) closeLightbox();
+      });
+
+      lbClose.addEventListener("click", closeLightbox);
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && lb.classList.contains("is-open")) closeLightbox();
+      });
+
+      /* Hero parallax — sadece fare/trackpad (mobilde batarya ve kaydırma için kapalı) */
+      const hero = document.getElementById("hero");
+      const heroImg = document.getElementById("hero-img");
+      const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+      if (finePointer && hero && heroImg) {
+        let tx = 0;
+        let ty = 0;
+        let mx = 0;
+        let my = 0;
+
+        function tick() {
+          tx += (mx - tx) * 0.06;
+          ty += (my - ty) * 0.06;
+          heroImg.style.transform = `scale(1.08) translate(${tx * 18}px, ${ty * 12}px)`;
+          requestAnimationFrame(tick);
+        }
+        tick();
+
+        hero.addEventListener(
+          "pointermove",
+          (e) => {
+            const r = hero.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            mx = px;
+            my = py;
+          },
+          { passive: true }
+        );
+
+        hero.addEventListener("pointerleave", () => {
+          mx = 0;
+          my = 0;
+        });
+      } else if (heroImg) {
+        heroImg.style.transform = "scale(1.06)";
+      }
+
+      /* Mood kartları — 3D eğim sadece hover + fine pointer (telefonda titreme yapmaz) */
+      const moodsEl = document.getElementById("moods");
+      const allowTilt = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (allowTilt && moodsEl) {
+        moodsEl.querySelectorAll("[data-tilt]").forEach((card) => {
+          card.addEventListener(
+            "pointermove",
+            (e) => {
+              const r = card.getBoundingClientRect();
+              const x = (e.clientY - r.top) / r.height - 0.5;
+              const y = (e.clientX - r.left) / r.width - 0.5;
+              card.style.transform = `rotateX(${x * -6}deg) rotateY(${y * 8}deg)`;
+            },
+            { passive: true }
+          );
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
